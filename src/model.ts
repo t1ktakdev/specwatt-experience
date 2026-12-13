@@ -2,6 +2,8 @@ export type ChannelId = "CH1" | "CH2" | "CH3";
 export type ChannelState = { CH1: boolean; CH2: boolean; CH3: true };
 export type LinkState = "online" | "offline" | "loading" | "error";
 export const nominal = { CH1: 1.8, CH2: 4.2, CH3: 2.4 };
+// Optional replay of the simulator/mobile-core initial state. No physical connection.
+export const standChannels: ChannelState = { CH1: true, CH2: false, CH3: true };
 export const initialChannels: ChannelState = {
   CH1: false,
   CH2: true,

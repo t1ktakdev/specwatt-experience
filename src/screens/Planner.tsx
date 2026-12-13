@@ -1,3 +1,4 @@
+import { demoStore } from "../lib/demo-store";
 import { useState } from "react";
 import {
   ChevronRight,
@@ -32,7 +33,7 @@ import { fmt } from "../lib/design";
 export function Planner() {
   const { go, toast, record } = useApp();
   const [plans, setPlans] = useState<Schedule[]>(() =>
-    readPlans(localStorage.getItem("specwatt-plans")),
+    readPlans(demoStore.getItem("specwatt-plans")),
   );
   const [draft, setDraft] = useState<Schedule | null>(null);
   const [selectedDay, setSelectedDay] = useState("Вт");
@@ -51,7 +52,7 @@ export function Planner() {
     )
     .join(" ");
   function persist(next: Schedule[]) {
-    localStorage.setItem("specwatt-plans", JSON.stringify(next));
+    demoStore.setItem("specwatt-plans", JSON.stringify(next));
     setPlans(next);
   }
   function open(plan?: Schedule) {

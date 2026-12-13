@@ -11,6 +11,18 @@ A standalone, interactive mobile experience in React + TypeScript. Warm graphite
 - All 12 screens: https://t1ktakdev.github.io/specwatt-experience/?gallery=all
 - Open a screen directly with `#home`, `#lighting`, `#energy`, etc.
 
+## Replay the simulator scenario
+
+Open `/?scenario=stand#home` relative to the app root (for a subdirectory deployment,
+append `?scenario=stand#home` to its existing URL). Only the channel state starts
+fresh: CH1 + protected CH3 = 4.2 W. Turning CH2 on would draw 8.4 W against a 7 W
+limit. Turn CH1 off (2.4 W), then turn CH2 on (6.6 W). Reload to replay.
+The scenario does not overwrite your saved channels. Other settings are shared;
+without storage they last only until the tab is reloaded.
+
+Normal mode still starts at 6.6 W on first visit. Both modes are simulations,
+not hardware measurements. The scenario does not connect to the API or a board.
+
 ## Run locally
 
 Node 24:
