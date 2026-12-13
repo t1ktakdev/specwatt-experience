@@ -1,7 +1,9 @@
+import { demoStore } from "./lib/demo-store";
 import { useEffect, useRef, useState, ReactNode } from "react";
 import { ShieldCheck, Check, X, Layers } from "lucide-react";
 import {
   readChannels,
+  standChannels,
   requestSwitch,
   totalWatts,
   ChannelId,
@@ -58,8 +60,11 @@ export function readPage(): Page {
 
 export default function App() {
   const [page, setPage] = useState<Page>(readPage);
+  const stand =
+    new URLSearchParams(location.search).get("scenario") === "stand";
   const [channels, setChannels] = useState<ChannelState>(() => {
-    return readChannels(localStorage.getItem("specwatt-channels"));
+    if (stand) return { ...standChannels };
+    return readChannels(demoStore.getItem("specwatt-channels"));
   });
   const [link, setLink] = useState<LinkState>("online");
   const [brightness, setBrightness] = useState(70);
@@ -81,7 +86,7 @@ export default function App() {
       kind: "shield",
     },
     {
-      title: "Демо-сессия начата",
+      title: stand ? "Сценарий стенда · 4,2 Вт" : "Демо-сессия начата",
       detail: "Локальные данные · без оборудования",
       time: new Date().toLocaleTimeString("ru-RU", {
         hour: "2-digit",
@@ -96,15 +101,16 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle(
       "reduce-motion",
-      localStorage.getItem("specwatt-reduce-motion") === "true",
+      demoStore.getItem("specwatt-reduce-motion") === "true",
     );
     const fn = () => setPage(readPage());
     addEventListener("hashchange", fn);
     return () => removeEventListener("hashchange", fn);
   }, []);
   useEffect(() => {
-    localStorage.setItem("specwatt-channels", JSON.stringify(channels));
-  }, [channels]);
+    if (!stand)
+      demoStore.setItem("specwatt-channels", JSON.stringify(channels));
+  }, [channels, stand]);
   useEffect(
     () => () => {
       if (toastTimer.current) clearTimeout(toastTimer.current);

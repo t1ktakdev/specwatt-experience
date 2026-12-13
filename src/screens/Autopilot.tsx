@@ -1,3 +1,4 @@
+import { demoStore } from "../lib/demo-store";
 import { useState } from "react";
 import {
   ArrowUpRight,
@@ -19,7 +20,7 @@ export function Autopilot() {
   const { auto, setAuto, go, toast, link, record } = useApp();
   const [allow, setAllow] = useState<{ CH1: boolean; CH2: boolean }>(() => {
     try {
-      return readConsent(localStorage.getItem("specwatt-consent"));
+      return readConsent(demoStore.getItem("specwatt-consent"));
     } catch {
       return { CH1: false, CH2: false };
     }
@@ -48,7 +49,7 @@ export function Autopilot() {
   function consent(id: "CH1" | "CH2") {
     const next = { ...allow, [id]: !allow[id] };
     setAllow(next);
-    localStorage.setItem("specwatt-consent", JSON.stringify(next));
+    demoStore.setItem("specwatt-consent", JSON.stringify(next));
     record({
       title: `${id}: разрешение ${next[id] ? "выдано" : "отозвано"}`,
       detail:

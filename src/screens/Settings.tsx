@@ -1,3 +1,4 @@
+import { demoStore } from "../lib/demo-store";
 import { useState } from "react";
 import {
   ArrowUpRight,
@@ -30,7 +31,7 @@ import {
 export function Settings() {
   const { link, setLink, go, toast } = useApp();
   const [motion, setMotion] = useState(
-    () => localStorage.getItem("specwatt-reduce-motion") === "true",
+    () => demoStore.getItem("specwatt-reduce-motion") === "true",
   );
   const [about, setAbout] = useState(false);
   return (
@@ -125,7 +126,7 @@ export function Settings() {
                   "reduce-motion",
                   !motion,
                 );
-                localStorage.setItem("specwatt-reduce-motion", String(!motion));
+                demoStore.setItem("specwatt-reduce-motion", String(!motion));
               }}
               label="Меньше движения"
             />

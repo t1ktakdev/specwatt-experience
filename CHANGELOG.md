@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (unreleased)
+
+- Replay the simulator power sequence via `?scenario=stand#home` without overwriting saved channels.
+- Retain tab state if browser storage is blocked. Keep Vite host checks enabled.
+
 ## 1.1.0 — Experience V3 — 2026-11-10
 
 - Distinct original architectural Welcome and bedroom Lighting visuals, plus a lightweight vector object on Home.
